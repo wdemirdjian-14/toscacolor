@@ -199,6 +199,47 @@ nginx -t && systemctl reload nginx
 Pour publier à la main, sans passer par un tag :
 `./deploy/deploy.sh utilisateur@ip-du-vps`.
 
+## Lire et écrire
+
+Un second atelier, pour apprendre les lettres. Quatre moments par lettre :
+**écouter** le son, le **dire** et se réécouter, l'**écrire** au stylet, puis la
+**retrouver** parmi d'autres.
+
+### Ce qui est tenu pour acquis
+
+- **Le son de la lettre, jamais son nom.** « bé » + « a » ne donne pas « ba ».
+  C'est le point qui décide de tout le reste, et l'erreur la plus répandue.
+- **On lit en script, on écrit en capitales puis en cursive.** À cinq ans, c'est
+  la capitale. La cursive viendra.
+- **Le geste compte plus que la forme.** Un O tracé à l'envers ressemble à un O,
+  mais ne s'attachera jamais. Chaque lettre est donc décrite par son *ductus* :
+  l'ordre des traits, leur point de départ et leur sens.
+- **L'ordre n'est pas alphabétique.** Voyelles d'abord, puis les consonnes qu'on
+  peut tenir avec la voix (`ffff`, `ssss`, `mmmm`), qui glissent dans la voyelle
+  et forment la syllabe d'elles-mêmes. Les consonnes qui claquent ensuite.
+
+### La validation du tracé
+
+Quatre vérifications, celles qu'une maîtresse corrige : le **départ**, le
+**sens** de progression le long du modèle, la **couverture** du trait, et le
+fait de **rester dessus**. Le trait affiché est bridé à la bande du modèle —
+le même mécanisme que le « mode facile » du coloriage — mais ce qui est jugé,
+ce sont les points bruts : on ne valide pas ce qu'on a corrigé pour elle.
+
+Trois niveaux, qui montent tout seuls : modèle plein, puis pointillés, puis les
+seules lignes du cahier.
+
+### Le studio des sons
+
+La synthèse vocale ne sait pas prononcer un phonème — on lui demande « b », elle
+répond « bé ». Les sons isolés viennent donc d'une voix enregistrée dans
+l'application, derrière le portail parental. Dix minutes un soir, et l'enfant
+apprend à lire avec la voix de la maison. Elle s'enregistre aussi, et se
+réécoute juste après le modèle.
+
+Pour les mots entiers, en revanche, la synthèse vocale française de l'appareil
+fait l'affaire.
+
 ## Ce qui vient ensuite
 
 Coloriage par numéros, autocollants et tampons, rejeu accéléré du coloriage,

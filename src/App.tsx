@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { THEMES, previewUrl, type Coloring, type Level, type Theme } from './art'
 import ColoringView from './components/ColoringView'
 import PhotoStudio from './components/PhotoStudio'
-import { IconBack, IconCamera } from './components/icons'
+import LearnHome from './learn/LearnHome'
+import { IconBack, IconCamera, IconPencil } from './components/icons'
 import { watchOffline, type OfflineState } from './engine/offline'
 import {
   allPapers,
@@ -20,6 +21,7 @@ type View =
   | { name: 'theme'; themeId: string }
   | { name: 'color'; themeId: string; pageId: string }
   | { name: 'photo' }
+  | { name: 'learn' }
 
 const PHOTO_THEME_ID = 'mes-photos'
 
@@ -85,6 +87,10 @@ export default function App() {
   const visibleWorks = works.filter((w) =>
     themes.some((t) => t.id === w.themeId && t.pages.some((p) => p.id === w.pageId)),
   )
+
+  if (view.name === 'learn') {
+    return <LearnHome onQuitter={() => setView({ name: 'home' })} />
+  }
 
   if (view.name === 'photo') {
     return (
@@ -179,6 +185,14 @@ export default function App() {
           </div>
         </div>
       </div>
+
+      <button className="apprendre-cta" onClick={() => setView({ name: 'learn' })}>
+        <IconPencil />
+        <span>
+          <b>Lire et écrire</b>
+          <i>Apprendre les lettres : les entendre, les dire, les tracer.</i>
+        </span>
+      </button>
 
       <button className="photo-cta" onClick={() => setView({ name: 'photo' })}>
         <IconCamera />

@@ -742,3 +742,168 @@ canvas.board { flex: 1 1 auto; width: 100%; display: block; touch-action: none; 
 /* Barre posée dans la moitié gauche : le panneau s'ouvre de l'autre côté,
    sinon il sortirait de l'écran. */
 .floating.at-left .fpanel { right: auto; left: calc(100% + 12px); }
+
+/* ======================================================= lire et écrire */
+
+.apprendre-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  border-radius: var(--radius);
+  border: 2px solid #2557a8;
+  background: linear-gradient(135deg, #e8f1fd 0%, #eef6f3 100%);
+  color: var(--ink);
+}
+.apprendre-cta:active { transform: scale(0.99); }
+.apprendre-cta svg { width: 34px; height: 34px; flex: 0 0 auto; color: #2557a8; }
+.apprendre-cta b { display: block; font-family: 'Baloo 2', sans-serif; font-size: 19px; }
+.apprendre-cta i { display: block; font-style: normal; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+.apprendre-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.apprendre-compte {
+  font-size: 13px; font-weight: 700; color: var(--muted);
+  background: var(--card); border: 2px solid var(--line); border-radius: 999px; padding: 6px 14px;
+}
+.sous-titre { font-family: 'Baloo 2', sans-serif; font-size: 19px; margin: 26px 0 6px; }
+
+.prenom-rangee { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.alphabet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.lettre-case {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 72px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: transform 0.12s ease;
+}
+.lettre-case:active { transform: scale(0.95); }
+.lc-char { font-family: 'Baloo 2', sans-serif; font-size: 30px; font-weight: 800; line-height: 1; color: var(--muted); }
+.lc-etoiles { font-size: 11px; color: #d9ae12; letter-spacing: 1px; height: 13px; }
+.lettre-case.vue .lc-char { color: var(--ink-soft); }
+.lettre-case.en-cours { border-color: #57be6e; background: #effaf2; }
+.lettre-case.en-cours .lc-char { color: #1e6b43; }
+.lettre-case.sue { border-color: var(--rose); background: var(--rose-bg, #fbe7ef); }
+.lettre-case.sue .lc-char { color: var(--rose); }
+
+.studio-cta {
+  display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+  margin-top: 30px; padding: 16px 18px; border-radius: var(--radius);
+  background: var(--card); border: 2px dashed var(--line); color: var(--ink);
+}
+.studio-cta svg { width: 26px; height: 26px; color: var(--violet); flex: 0 0 auto; }
+.studio-cta b { display: block; font-family: 'Baloo 2', sans-serif; font-size: 16px; }
+.studio-cta i { display: block; font-style: normal; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+/* ------------------------------------------------------------- la leçon */
+
+.lecon { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--paper); }
+.lecon-barre {
+  display: flex; align-items: center; gap: 12px;
+  padding: max(8px, env(safe-area-inset-top)) 14px 8px;
+  border-bottom: 1px solid var(--line); flex: 0 0 auto;
+}
+.lecon-titre { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; margin-left: auto; }
+.etapes-points { display: flex; gap: 7px; }
+.etapes-points i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: block; }
+.etapes-points i.on { background: var(--rose); }
+
+.moment {
+  flex: 1 1 auto; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 14px; padding: 20px; text-align: center; min-height: 0;
+}
+.moment.plein { justify-content: flex-start; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+.moment-k {
+  font-family: 'Baloo 2', sans-serif; font-size: 13px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--muted); font-weight: 700;
+}
+.moment-dit { font-size: 18px; font-weight: 600; margin: 0; max-width: 30ch; }
+.moment-note { font-size: 13px; color: var(--muted); font-weight: 600; margin: 0; max-width: 34ch; }
+.moment-actions { display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap; justify-content: center; }
+.moment-actions button { min-height: 54px; padding: 0 24px; border-radius: 16px; font-weight: 700; font-size: 16px; }
+.moment-actions .primary { background: var(--rose); color: #fff; }
+.moment-actions .ghost { background: var(--card); border: 2px solid var(--line); }
+
+.grande-lettre {
+  font-family: 'Baloo 2', sans-serif; font-size: clamp(110px, 32vw, 190px); font-weight: 800;
+  line-height: 1; color: var(--rose); background: none; border: 0; padding: 0;
+  animation: respire 2.4s ease-in-out infinite;
+}
+.grande-lettre.calme { animation: none; color: var(--ink); }
+.grande-lettre.fete { animation: fete 0.7s ease-out; color: var(--rose); }
+@keyframes respire { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes fete {
+  0% { transform: scale(0.4) rotate(-14deg); opacity: 0; }
+  60% { transform: scale(1.18) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grande-lettre, .grande-lettre.fete { animation: none; }
+}
+
+.micro {
+  min-height: 62px; padding: 0 30px; border-radius: 999px;
+  background: var(--rose); color: #fff; font-weight: 700; font-size: 17px;
+}
+.micro.actif { background: #9e1b4a; animation: pulse 1s ease-in-out infinite; }
+.micro.petit { min-height: 44px; padding: 0 16px; font-size: 14px; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(228, 51, 90, 0.5); } 50% { box-shadow: 0 0 0 14px rgba(228, 51, 90, 0); } }
+@media (prefers-reduced-motion: reduce) { .micro.actif { animation: none; } }
+.comparer { display: flex; gap: 10px; }
+.comparer button { min-height: 46px; padding: 0 18px; border-radius: 14px; font-weight: 700; }
+
+.grille-lettres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: min(380px, 100%); }
+.case-lettre {
+  aspect-ratio: 1; border-radius: 18px; background: var(--card); border: 2px solid var(--line);
+  font-family: 'Baloo 2', sans-serif; font-size: 38px; font-weight: 800; color: var(--ink);
+}
+.case-lettre.rate { border-color: var(--line); opacity: 0.35; }
+
+/* ----------------------------------------------------------- l'ardoise */
+
+.ardoise { flex: 1 1 auto; display: flex; flex-direction: column; width: 100%; min-height: 0; }
+.ardoise canvas {
+  flex: 1 1 auto; width: 100%; min-height: 0; display: block;
+  touch-action: none; background: var(--card);
+  border: 2px solid var(--line); border-radius: 20px;
+}
+.ardoise-barre { display: flex; align-items: center; gap: 12px; padding: 10px 4px 0; flex: 0 0 auto; }
+.revoir {
+  min-height: 44px; padding: 0 16px; border-radius: 14px;
+  background: var(--card); border: 2px solid var(--line); font-weight: 700; font-size: 14px;
+}
+.conseil {
+  flex: 1; font-weight: 700; font-size: 15px; color: var(--rose);
+  opacity: 0; transition: opacity 0.2s ease;
+}
+.conseil.visible { opacity: 1; }
+.compte { font-size: 12px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+
+/* ------------------------------------------------------- studio des sons */
+
+.studio-compte { font-weight: 700; color: var(--muted); font-size: 14px; margin: 16px 0 10px; }
+.studio-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.studio-case {
+  border-radius: 16px; background: var(--card); border: 2px solid var(--line);
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
+}
+.studio-case.pret { border-color: #57be6e; background: #effaf2; }
+.studio-lettre { font-family: 'Baloo 2', sans-serif; font-size: 26px; font-weight: 800; line-height: 1; }
+.studio-mot { font-size: 13px; color: var(--muted); font-weight: 600; }
+.studio-actions { display: flex; gap: 8px; margin-top: 6px; }
+.studio-actions .ghost { background: var(--paper); border: 2px solid var(--line); border-radius: 12px; font-weight: 700; }

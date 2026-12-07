@@ -8,7 +8,8 @@ import type { JournalOp } from './Editor'
 const DB = 'toscacolor'
 const STORE = 'works'
 const PAPERS = 'papers'
-const VERSION = 2
+const SOUNDS = 'sounds'
+const VERSION = 3
 
 export interface Work {
   id: string // themeId:pageId
@@ -38,6 +39,9 @@ function open(): Promise<IDBDatabase> {
       }
       if (!db.objectStoreNames.contains(PAPERS)) {
         db.createObjectStore(PAPERS, { keyPath: 'id' })
+      }
+      if (!db.objectStoreNames.contains(SOUNDS)) {
+        db.createObjectStore(SOUNDS, { keyPath: 'id' })
       }
     }
     req.onsuccess = () => resolve(req.result)
@@ -86,3 +90,50 @@ export const deletePaper = (id: string) => tx(PAPERS, 'readwrite', (s) => s.dele
 const KID_KEY = 'toscacolor.kid'
 export const getKidName = () => localStorage.getItem(KID_KEY) ?? ''
 export const setKidName = (name: string) => localStorage.setItem(KID_KEY, name)
+
+/**
+ * Les voix de l'atelier des lettres.
+ *
+ * `id` vaut par exemple `lettre:A` pour la voix du parent, et `lettre:A:enfant`
+ * pour celle de l'enfant. Le son reste un Blob : IndexedDB les stocke tels
+ * quels, sans passer par du base64 qui les alourdirait d'un tiers.
+ */
+export interface Son {
+  id: string
+  blob: Blob
+  updatedAt: number
+}
+
+export const saveSon = (son: Son) => tx(SOUNDS, 'readwrite', (s) => s.put(son))
+export const getSon = (id: string) => tx<Son | undefined>(SOUNDS, 'readonly', (s) => s.get(id))
+export const allSons = () => tx<Son[]>(SOUNDS, 'readonly', (s) => s.getAll())
+export const deleteSon = (id: string) => tx(SOUNDS, 'readwrite', (s) => s.delete(id))
+
+/** Ce qu'une enfant a acquis, lettre par lettre. */
+export interface Progres {
+  /** La lettre, en capitale. */
+  id: string
+  /** 1 guidé, 2 pointillés, 3 de mémoire. */
+  niveau: number
+  etoiles: number
+  reussites: number
+  updatedAt: number
+}
+
+const PROGRES_KEY = 'toscacolor.progres'
+
+export function getProgres(): Record<string, Progres> {
+  try {
+    return JSON.parse(localStorage.getItem(PROGRES_KEY) ?? '{}')
+  } catch {
+    return {}
+  }
+}
+
+export function setProgres(p: Record<string, Progres>) {
+  try {
+    localStorage.setItem(PROGRES_KEY, JSON.stringify(p))
+  } catch {
+    /* stockage refusé : la progression ne vaudra que pour cette session */
+  }
+}
