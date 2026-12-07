@@ -3,6 +3,7 @@ import { sparkleStroke } from '../engine/effects'
 import { BASELINE, BOX_H, BOX_W, CAP_TOP, type Letter } from './letters'
 import { MESSAGE, checkStroke, pointAtFraction, samplePath, type Pt, type Verdict } from './trace'
 import { ChantDuTrait, sonLettreReussie, sonRecommence, sonTraitReussi, wakeAudio } from './audio'
+import Princesse from './Princesse'
 
 /** Largeur du trait modele, dans le repere de la lettre. */
 const BANDE = 21
@@ -17,6 +18,8 @@ interface Props {
   /** 1 guidé plein, 2 pointillés, 3 de mémoire. */
   niveau: 1 | 2 | 3
   onFini: () => void
+  /** Dit la consigne a voix haute : elle ne sait pas encore lire. */
+  onDire?: (phrase: string) => void
 }
 
 /**
@@ -28,7 +31,7 @@ interface Props {
  * propre. Ce qui est juge, en revanche, ce sont les points bruts : on ne
  * valide pas ce qu'on a corrige pour elle.
  */
-export default function TracePad({ lettre, niveau, onFini }: Props) {
+export default function TracePad({ lettre, niveau, onFini, onDire }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [trait, setTrait] = useState(0)
   const [message, setMessage] = useState<string | null>(null)
@@ -316,11 +319,16 @@ export default function TracePad({ lettre, niveau, onFini }: Props) {
         setTimeout(onFini, 1100)
       } else {
         sonTraitReussi()
+        onDire?.('Bravo. Encore un trait.')
         setDemo(true)
       }
     } else {
       encours.current = []
-      setMessage(MESSAGE[verdict.raison ?? 'incomplet'])
+      const raison = verdict.raison ?? 'incomplet'
+      setMessage(MESSAGE[raison])
+      // La consigne est dite, pas seulement affichee : c'est la seule qui
+      // lui parvienne.
+      onDire?.(`${MESSAGE[raison]}.`)
       sonRecommence()
       secouer()
       setDemo(true)
@@ -369,9 +377,15 @@ export default function TracePad({ lettre, niveau, onFini }: Props) {
         onPointerCancel={onUp}
       />
       <div className="ardoise-barre">
-        <button className="revoir" onClick={() => setDemo(true)}>
-          Montre-moi
-        </button>
+        <Princesse
+          etat={message ? 'parle' : 'calme'}
+          taille={74}
+          label="Montre-moi encore"
+          onClick={() => {
+            setDemo(true)
+            onDire?.('Regarde. Pose ton crayon sur le point rouge, et suis la flèche.')
+          }}
+        />
         <span className={`conseil${message ? ' visible' : ''}`}>{message ?? ''}</span>
         <span className="compte">
           trait {Math.min(trait + 1, lettre.strokes.length)} sur {lettre.strokes.length}

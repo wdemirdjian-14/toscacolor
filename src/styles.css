@@ -907,3 +907,72 @@ canvas.board { flex: 1 1 auto; width: 100%; display: block; touch-action: none; 
 .studio-mot { font-size: 13px; color: var(--muted); font-weight: 600; }
 .studio-actions { display: flex; gap: 8px; margin-top: 6px; }
 .studio-actions .ghost { background: var(--paper); border: 2px solid var(--line); border-radius: 12px; font-weight: 700; }
+
+/* ------------------------------------------------------------ la princesse */
+
+.princesse { background: none; border: 0; padding: 0; display: block; line-height: 0; position: relative; }
+.princesse svg { display: block; filter: drop-shadow(0 6px 16px rgba(35, 31, 43, 0.18)); }
+
+/* Quand c'est à l'enfant d'agir, la princesse saute sur place et s'entoure
+   d'un halo. C'est le seul élément qui bouge à ce moment-là : elle ne peut pas
+   se tromper d'endroit où appuyer. */
+.p-attend { animation: saute 1.15s ease-in-out infinite; }
+.p-attend::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 4px solid var(--rose);
+  opacity: 0.55;
+  animation: halo 1.6s ease-out infinite;
+  pointer-events: none;
+}
+.p-parle { animation: parle 0.6s ease-in-out infinite; }
+.p-parle .bouche { animation: bouge-bouche 0.42s ease-in-out infinite; transform-origin: 60px 74px; }
+.p-fete { animation: fete-saute 0.75s ease-out; }
+.p-fete .etincelles { animation: scintille 0.9s ease-out infinite; transform-origin: 60px 60px; }
+
+@keyframes saute {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-13px); }
+  70% { transform: translateY(-3px); }
+}
+@keyframes halo {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+@keyframes parle {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+@keyframes bouge-bouche {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.7); }
+}
+@keyframes fete-saute {
+  0% { transform: scale(0.6) rotate(-16deg); }
+  55% { transform: scale(1.16) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes scintille {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-attend, .p-parle, .p-fete, .p-attend::after,
+  .p-parle .bouche, .p-fete .etincelles { animation: none; }
+  .p-attend::after { opacity: 0.5; }
+}
+
+/* La princesse en bas de l'ardoise, pendant qu'elle écrit. */
+.guide-coin { display: flex; align-items: center; gap: 12px; }
+.guide-coin .princesse svg { filter: drop-shadow(0 3px 8px rgba(35, 31, 43, 0.16)); }
+
+/* Le micro quand c'est le moment d'appuyer : même traitement que la princesse,
+   un seul élément en mouvement à la fois. */
+.micro.appelle { animation: saute 1.15s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .micro.appelle { animation: none; } }
+
+.accueil-guide { display: flex; align-items: center; gap: 16px; margin: 22px 0 4px; }
+.sous-titre.sans-marge { margin: 0 0 4px; }

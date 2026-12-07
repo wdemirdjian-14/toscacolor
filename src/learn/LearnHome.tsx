@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { IconBack, IconMagic } from '../components/icons'
 import ParentGate from '../components/ParentGate'
 import { getKidName, getProgres, setProgres } from '../engine/storage'
 import { LETTERS, ORDRE_DES_SONS, letterOf, lettersOfWord, type Letter } from './letters'
 import LetterLesson from './LetterLesson'
+import Princesse from './Princesse'
+import { parler, preparerVoix, taire } from './narration'
 import SoundStudio from './SoundStudio'
 
 type Vue = { nom: 'accueil' } | { nom: 'lecon'; char: string } | { nom: 'studio' }
@@ -19,6 +21,21 @@ export default function LearnHome({ onQuitter }: { onQuitter: () => void }) {
   const [vue, setVue] = useState<Vue>({ nom: 'accueil' })
   const [progres, setP] = useState(getProgres)
   const [portail, setPortail] = useState(false)
+  const [parle, setParle] = useState(false)
+
+  // La consigne est dite, jamais seulement ecrite : elle ne lit pas encore.
+  const consigne = () => {
+    setParle(true)
+    void parler('Choisis une lettre pour commencer.').then(() => setParle(false))
+  }
+  useEffect(() => {
+    preparerVoix()
+    const t = setTimeout(consigne, 500)
+    return () => {
+      clearTimeout(t)
+      taire()
+    }
+  }, [])
 
   const prenom = (getKidName() || 'Tosca').toUpperCase()
   const lettresDuPrenom = useMemo(() => lettersOfWord(prenom), [prenom])
@@ -60,7 +77,13 @@ export default function LearnHome({ onQuitter }: { onQuitter: () => void }) {
     const r = progres[l.char]?.reussites ?? 0
     const etat = r >= 4 ? 'sue' : r >= 2 ? 'en-cours' : r >= 1 ? 'vue' : ''
     return (
-      <button className={`lettre-case ${etat}`} onClick={() => setVue({ nom: 'lecon', char: l.char })}>
+      <button
+        className={`lettre-case ${etat}`}
+        onClick={() => {
+          taire()
+          setVue({ nom: 'lecon', char: l.char })
+        }}
+      >
         <span className="lc-char">{l.char}</span>
         <span className="lc-etoiles">{'★'.repeat(Math.min(3, r))}</span>
       </button>
@@ -80,10 +103,15 @@ export default function LearnHome({ onQuitter }: { onQuitter: () => void }) {
         </span>
       </div>
 
-      <h3 className="sous-titre">Mon prénom</h3>
-      <p className="photo-note">
-        Le premier mot qu’on apprend à écrire. Touche une lettre pour commencer.
-      </p>
+      <div className="accueil-guide">
+        <Princesse etat={parle ? 'parle' : 'attend'} taille={104} onClick={consigne} label="Réécouter la consigne" />
+        <div>
+          <h3 className="sous-titre sans-marge">Mon prénom</h3>
+          <p className="photo-note">
+            Le premier mot qu’on apprend à écrire. Touche une lettre pour commencer.
+          </p>
+        </div>
+      </div>
       <div className="prenom-rangee">
         {lettresDuPrenom.map((l, i) => (
           <Case key={`${l.char}-${i}`} l={l} />
